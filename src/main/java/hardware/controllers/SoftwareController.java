@@ -4,6 +4,15 @@ import java.util.ArrayList;
 
 import static hardware.Jarduino.*;
 
+/**
+ * Software implementation of the {@link Controller} interface.
+ *
+ * <p>
+ * This is mainly used for testing. It's not important how the
+ * pins are being simulated here; the output of the tests will
+ * explain why anything isn't working.
+ * </p>
+ */
 public class SoftwareController implements Controller {
 
     private long currentTime = 0;

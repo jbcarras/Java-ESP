@@ -1,5 +1,21 @@
 package hardware.controllers;
 
+import static hardware.Jarduino.*;
+import hardware.Jarduino;
+
+
+/**
+ * <p>
+ * Interface used by the internal code.
+ * This allows us to switch between sending commands to
+ * hardware or simulating them in software.
+ * </p>
+ *
+ * <p>
+ * These methods are called by the static methods in the
+ * {@link Jarduino} class, where they are properly documented.
+ * </p>
+ */
 public interface Controller {
 
     void pinMode(int pin, PinMode mode);
@@ -12,17 +28,4 @@ public interface Controller {
 
     long millis();
 
-    enum PinMode {
-        _UNUSED0,
-        INPUT,
-        _UNUSED1,
-        OUTPUT,
-        PULLUP,
-        INPUT_PULLUP,
-        PULLDOWN,
-        INPUT_PULLDOWN,
-        OPEN_DRAIN,
-        OUTPUT_OPEN_DRAIN,
-        ANALOG
-    }
 }

@@ -1,23 +1,12 @@
 package hardware;
 
-import static hardware.controllers.Controller.*;
-
 import hardware.controllers.Controller;
 import hardware.controllers.HardwareController;
 import hardware.controllers.SoftwareController;
 import jssc.*;
-import org.apache.log4j.BasicConfigurator;
-
-import static jssc.SerialPort.*;
 
 /**
- * A collection of static methods to send commands to the microcontroller.
- * <p>
- * You don't need to know how these methods work, but basically for
- * each method, we transmit a different value to the board. The
- * microcontroller is programmed to interpret these values as
- * different commands.
- * </p>
+ * A collection of static methods representing hardware operations.
  *
  * @implNote Due to the private constructor, you cannot create an instance of this class.
  * Instead, access these methods using the class name, or by using <code>import static</code>.
@@ -25,12 +14,20 @@ import static jssc.SerialPort.*;
  */
 public class Jarduino {
 
-    private static Controller controller;
+    // The IO pin corresponding to the LED on the board.
     public static final int LED_BUILTIN = 2;
 
+    // A constant representing a low voltage.
     public static final int LOW = 0;
+
+    // A constant representing a high voltage.
     public static final int HIGH = 1;
 
+    /**
+     * Since this class only contains static methods, we don't need to
+     * make instances of it. This syntax effectively prevents you
+     * from doing that.
+     */
     private Jarduino() {}
 
     /**
@@ -86,10 +83,44 @@ public class Jarduino {
         return controller.millis();
     }
 
+    /**
+     * Different possible pin modes you can choose from when calling
+     * {@link #pinMode}. Many of these are not going to be needed.
+     * <p>
+     * The syntax for a variable storing one of these would be like
+     * <code>PinMode varName = PinMode.INPUT</code>.
+     * </p>
+     */
+    public enum PinMode {
+        _UNUSED0,
+        INPUT,
+        _UNUSED1,
+        OUTPUT,
+        PULLUP,
+        INPUT_PULLUP,
+        PULLDOWN,
+        INPUT_PULLDOWN,
+        OPEN_DRAIN,
+        OUTPUT_OPEN_DRAIN,
+        ANALOG
+    }
+
+    /**
+     * You shouldn't use this method. It allows you to switch between
+     * sending commands to hardware or simulating them in hardware, which
+     * is how we're able to test this code.
+     *
+     * @param c The controller to use for each method.
+     */
     public static void setController(Controller c) {
         controller = c;
     }
 
+    /*
+        This block of code essentially tries to find a configured microcontroller attached to the computer.
+        If it doesn't find one, it will just switch to using a software simulation.
+     */
+    private static Controller controller;
     static {
         try {
             controller = new HardwareController();

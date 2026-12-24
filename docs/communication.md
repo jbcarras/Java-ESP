@@ -1,6 +1,6 @@
 # Communication
 
-Communication is done over UART with a baud rate of 115200, 8 data bits, 1 stop bit, and no parity bits.
+Communication is done over UART with a baud rate of 57600, 8 data bits, 1 stop bit, and no parity bits.
 
 A message being "received" refers to reading 3 bytes over UART, e.g.
 ```c

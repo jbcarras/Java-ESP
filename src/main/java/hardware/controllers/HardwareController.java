@@ -11,6 +11,18 @@ import static jssc.SerialPort.PARITY_NONE;
 import static jssc.SerialPort.PURGE_RXCLEAR;
 import static jssc.SerialPort.PURGE_TXCLEAR;
 
+import static hardware.Jarduino.*;
+
+/**
+ * Hardware implementation of the {@link Controller} interface.
+ *
+ * <p>
+ * You don't need to know how these methods work, but basically for
+ * each method, we transmit a different value to the board. The
+ * microcontroller is programmed to interpret these values as
+ * different commands.
+ * </p>
+ */
 public class HardwareController implements Controller {
 
     private SerialPort serialDevice;
