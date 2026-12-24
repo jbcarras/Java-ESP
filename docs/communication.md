@@ -31,7 +31,7 @@ The opcode should be one of the following:
 | 0x06 | Acknowledge | 
 | 0x09 | Disconnect |
 
-"Start Handshake" is only used for the handshake and is described there. "Acknowledge"'s use in the handshake is described in that section as well; it's also used to send data as described for `digitalRead`.
+"Start Handshake" is only used for the handshake and is described there. "Acknowledge"'s use in the handshake is described in that section as well; one should also be sent every time the microcontroller receives a message.
 
 If "Disconnect" is received, the microcontroller should effectively restart and start waiting for a new handshake.
 
@@ -50,7 +50,7 @@ The opcode should be one of the following:
 | 0x02  | `digitalWrite(a, b)` |
 | 0x7F | Echo |
 
-With bit 0 included, that is:
+If you're looking at the entire first byte, that is:
 | Byte 0 | Significance | 
 |--------|--------------|
 | 0x80   | `pinMode(a, b)` |

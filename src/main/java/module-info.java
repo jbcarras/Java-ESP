@@ -1,5 +1,6 @@
 module javaesp {
     requires jssc;
     requires reload4j;
-    exports hardware to jssc;
+    exports hardware;
+    exports hardware.controllers;
 }

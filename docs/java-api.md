@@ -8,7 +8,7 @@ Alongside the LED on the board, the program outputs `Communication Successful!` 
 
 ## Functions
 
-You can access these functions by importing the Controller class, or by including `import static hardware.Controller.*;` at the top of the file. If you do the latter, you won't have to include `Controller.` when you call any of these methods.
+You can access these functions by importing the Jarduino class, or by including `import static hardware.Jarduino.*;` at the top of the file. If you do the latter, you won't have to include `Jarduino.` when you call any of these methods.
 
 ### `pinMode(int pin, PinMode mode)`
 Sets the specified pin to be either an input or output. The second argument can either be `PinMode.INPUT` or `PinMode.OUTPUT`. If a pin is an input, you can use `digitalRead` to read from it. If it's an output, you can use `digitalWrite` to write to it.

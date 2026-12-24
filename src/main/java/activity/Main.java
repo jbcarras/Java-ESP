@@ -1,6 +1,7 @@
 package activity;
 
-import static hardware.Controller.*;
+import static hardware.controllers.Controller.*;
+import static hardware.Jarduino.*;
 
 public class Main {
     public static void main(String[] args) {
