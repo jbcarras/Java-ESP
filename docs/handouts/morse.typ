@@ -1,34 +1,26 @@
-#set document(title: "Morse Code Lab Activity")
-#set page("us-letter", margin: 1in)
+#import "handout.typ": handout
 
-#set page(
-  header: context {
-    if counter(page).get().first() > 1 [#document.title #h(1fr) CSE 116: _Introduction to Computer Science II_ #v(-2mm) #line(length: 100%)]
-  },
-  numbering: "1",
-  footer: context align(center, [\- #counter(page).display("1") \-])
+#set document(title: "Morse Code Lab Activity")
+#set text(font: "Roboto", weight: "light")
+
+#show: handout.with(
+    course: "CSE 116: Introduction to Computer Science II",
+    start-date: datetime(month: 1, day: 1, year: 1999),
+    end-date: datetime(month: 1, day: 4, year: 1999),
 )
 
-#{
-    set align(center)
-    context [= #document.title]
-    [CSE 116\ ]
-    datetime.today().display("[month repr:long] [day], [year]")
-}
-#{
-[\ ] * 3
-}
 
 = Introduction
 
-In this lab, you will be writing code to play back morse code sequences on an LED using a microcontroller.
+In this lab, you will be writing code to play morse code sequences on an LED using a microcontroller.
 
 If you're unfamiliar, morse code is an encoding that represents letters as a series of dots (often represented as ".") and dashes (often represented as "-").
-For example, the letter "A" is represented by a dot and a dash (".-").
+For example, the letter "A" is represented by a dot followed by a dash (".-").
 
-Morse code is also often represented physically through light or sound. In this case, a dot would be represented by a pulse of 1 time unit and a dash by a pulse of 3 time units (with 1 time unit between each signal). Here, we'll use the microcontroller so we can visually show morse code sequences on a physical LED.
-
-= Requirements
+Morse code is typically represented physically through pulses of light or sound.
+In this case, a dot would be represented by a pulse of 1 time unit and a dash by a pulse of 3 time units,
+with 1 additional time unit between each signal.
+= Activity Requirements
 
 == Circuit
 
@@ -36,14 +28,17 @@ Wire up an LED to any of the IO pins on the microcontroller board. Make sure tha
 
 == The Dot and Dash Classes
 
-Create classes named Dot and Dash that implement the provided Signal interface. These classes should both have constructors that take in a single `int` representing the pin number the Led is connected to.
+Create classes named Dot and Dash that implement the provided Signal interface. These classes should both have constructors that take in a single `int` representing the pin number the LED is connected to.
 
-Additionally, override the `show` method in both classes to have the correct behavior. For the Dot class, this method should set the pin HIGH for 100ms before setting the pin LOW. For the Dash classes, this method should set the pin HIGH for 300ms before setting the pin LOW.
+Additionally, override the `show` method in both classes:
+- For the Dot class, this method should set the pin HIGH for 100ms before setting the pin LOW.
+- For the Dash class, this method should set the pin HIGH for 300ms before setting the pin LOW.
+
+Make sure that the pin is properly configured before you call `digitalWrite` with it.
 
 == The Sequence Class
 
 Create a class named Sequence. This class will represent a sequence of letters in morse code via a LinkedListNode stored as an instance variable.
-
 If you wish to create a constructor for this class, it must take no parameters.
 
 Create a getter and setter for the aforementioned LinkedListNode called `getSequence` and `setSequence` respectively.
@@ -66,16 +61,15 @@ you can do so by creating multiple Sequence objects and then calling `showSequen
 = Grading
 
 This lab activity is worth 25 points. The points will be divided up as follows:
-- _10 points_ - Passing our correctness tests for Dot, Dash, and Sequence.
-- _5 points_ - Building the circuit on a breadboard.
-- _10 points_ - Demonstrating the working sequence.
 
-You may consult course materials while working on this lab.
+- *10 points* - Passing our correctness tests for Dot, Dash, and Sequence.
+- *5 points* - Building the circuit on a breadboard.
+- *10 points* - Demonstrating the working sequence.
+
 You are encouraged to discuss and cooperate on this activity with your
 fellow lab students, but you must write your own code and build your own circuit.
 
 = Submission
 
 Run the provided Zipper to create the archive you should submit to Autolab. The autograder will run correctness tests for Dot, Dash, and Sequence. Even if you don't finish this activity, you should submit any code you have to Autolab.
-
 The submission spot will close at the end of your lab session.
