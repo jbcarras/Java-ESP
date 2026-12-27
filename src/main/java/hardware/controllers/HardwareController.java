@@ -35,7 +35,7 @@ public class HardwareController implements Controller {
         if (serialDevice == null) {
             throw new RuntimeException("**Failed to reach microcontroller**");
         }
-        System.out.println("Communication Successful!");
+        System.out.println("Connection Successful!");
         // when jvm closes, tell microcontroller to reset and close the connection
         Runtime.getRuntime().addShutdownHook(new Thread(this::cleanup));
         startTime = System.currentTimeMillis();

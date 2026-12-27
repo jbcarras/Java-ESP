@@ -1,6 +1,6 @@
 #import "handout.typ": handout
 
-#set document(title: "Morse Code Lab Activity")
+#set document(title: [Lab Activity ?])
 #set text(font: "Roboto", weight: "light")
 
 #show: handout.with(
@@ -20,6 +20,7 @@ For example, the letter "A" is represented by a dot followed by a dash (".-").
 Morse code is typically represented physically through pulses of light or sound.
 In this case, a dot would be represented by a pulse of 1 time unit and a dash by a pulse of 3 time units,
 with 1 additional time unit between each signal.
+
 = Activity Requirements
 
 == Circuit

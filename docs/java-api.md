@@ -4,7 +4,7 @@ The API is heavily inspired by the Arduino C library.
 
 As soon as any method of this API is referenced, communication is automatically configured. When the microcontroller is waiting for a connection, the builtin LED will be on. It shuts off once a communication is established, and turns back on when it ends.
 
-Alongside the LED on the board, the program outputs `Communication Successful!` once communication is successfully established. Otherwise, an error message will occur alongside a RuntimeException.
+Alongside the LED on the board, the program outputs `Connection Successful!` once communication is successfully established. Otherwise, an error message will occur alongside a RuntimeException.
 
 ## Functions
 

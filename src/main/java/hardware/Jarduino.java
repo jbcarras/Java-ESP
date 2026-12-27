@@ -1,9 +1,6 @@
 package hardware;
 
-import hardware.controllers.Controller;
-import hardware.controllers.HardwareController;
-import hardware.controllers.SoftwareController;
-import jssc.*;
+import hardware.controllers.*;
 
 /**
  * A collection of static methods representing hardware operations.
@@ -107,7 +104,7 @@ public class Jarduino {
 
     /**
      * You shouldn't use this method. It allows you to switch between
-     * sending commands to hardware or simulating them in hardware, which
+     * sending commands to hardware or simulating them in software, which
      * is how we're able to test this code.
      *
      * @param c The controller to use for each method.
